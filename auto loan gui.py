@@ -26,13 +26,14 @@ def calc_monthly_payment(principal, annual_rate, term_years):
 def build_payment_table(principal, annual_rate, term_years):
     monthly_rate = annual_rate / 100 / 12
     n_payments = term_years * 12
-    payment = calc_monthly_payment(principal, annual_rate, term_years)
+    payment = (
+        float(calc_monthly_payment(principal, annual_rate, term_years)))
 
     rows = []
     balance = principal
     for month in range(1, n_payments + 1):
-        interest = balance * monthly_rate
-        principal_paid = payment - interest
+        interest = float(balance * monthly_rate)
+        principal_paid = float(payment - interest)
         balance -= principal_paid
 
         # absorb rounding drift on the final payment
@@ -61,7 +62,8 @@ def main():
         annual_rate = int(rate_slider.value)
         term_years = int(term_group.value)
 
-        payment = calc_monthly_payment(principal, annual_rate, term_years)
+        payment = (
+            float(calc_monthly_payment(principal, annual_rate, term_years)))
         payment_label.value = f"Monthly Payment: ${payment:,.2f}"
 
         table.clear()
@@ -87,7 +89,7 @@ def main():
 
     Box(app, height=10, width=10)
     Text(app, text='Term (years)')
-    term_group = ButtonGroup(app, options=[2, 5, 10], selected=5,
+    term_group = ButtonGroup(app, options=[2, 5, 10], selected='5',
                              horizontal=True, command=refresh)
 
     Box(app, height=10, width=10)
