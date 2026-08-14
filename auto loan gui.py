@@ -6,7 +6,7 @@ Auto Loan Calculator
 | full monthly payment (amortization) table.
 """
 
-from tkinter import IntVar, Spinbox, TclError
+from tkinter import IntVar, Spinbox
 
 from guizero import *
 
@@ -49,17 +49,11 @@ def build_payment_table(principal, annual_rate, term_years):
 
 def main():
     def calculate():
-        try:
-            thousands = amount_var.get()
-            if not (10 <= thousands <= 100):
-                raise ValueError
-        except (ValueError, TclError):
-            # typing a new amount can pass through an invalid in-between
-            # state (e.g. an empty box), so just skip the refresh
-            return
+        thousands = amount_var.get()
         principal = thousands * 1000
 
         annual_rate = int(rate_slider.value)
+
         term_years = int(term_group.value)
 
         payment = (
@@ -97,11 +91,11 @@ def main():
 
     # each column label is already right-justified within TABLE_HEADER's
     # fixed-width fields (matching the row format below); anchoring the
-    # whole line at the left, same as the ListBox's own rows, keeps those
+    # whole line to the left (west), same as the ListBox's own rows, keeps those
     # columns lined up regardless of window width
     header = Text(app, text=TABLE_HEADER, font=TABLE_FONT,
                  size=TABLE_FONT_SIZE, width='fill')
-    header.tk.config(anchor='w', justify='left')
+    header.tk.config(anchor='w')
 
     table = ListBox(app, scrollbar=True, width='fill', height='fill')
     table.font = TABLE_FONT
@@ -110,8 +104,11 @@ def main():
     # built last so refresh()/calculate() can already see the widgets
     # above (rate_slider, term_group, payment_label, table) they use
     amount_var = IntVar(value=20)
-    Spinbox(amount_box.tk, from_=10, to=100, increment=5,
-           textvariable=amount_var, width=10, justify='center').pack()
+    # Note: 'readonly' blocks typing entirely
+    amount_spinbox = Spinbox(amount_box.tk, from_=10, to=100, increment=5,
+           textvariable=amount_var, width=10, justify='center',
+           state='readonly')
+    amount_spinbox.pack()
     amount_var.trace_add('write', lambda *args: refresh())
 
     calculate()
