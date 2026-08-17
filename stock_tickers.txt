@@ -1,0 +1,20 @@
+Apple Inc.,AAPL
+Microsoft Corporation,MSFT
+Amazon.com Inc.,AMZN
+Alphabet Inc.,GOOGL
+Meta Platforms Inc.,META
+Tesla Inc.,TSLA
+NVIDIA Corporation,NVDA
+Berkshire Hathaway Inc.,BRK-B
+Johnson & Johnson,JNJ
+Visa Inc.,V
+Walmart Inc.,WMT
+JPMorgan Chase & Co.,JPM
+Procter & Gamble Co.,PG
+Mastercard Inc.,MA
+The Walt Disney Company,DIS
+Home Depot Inc.,HD
+Bank of America Corp.,BAC
+Netflix Inc.,NFLX
+Coca-Cola Company,KO
+Intel Corporation,INTC

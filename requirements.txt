@@ -1,0 +1,4 @@
+guizero
+numpy
+matplotlib
+yfinance
